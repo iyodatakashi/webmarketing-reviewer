@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "公開済みウェブサイトをウェブマーケティングの観点で診断し、問題と解決案を示す Claude Code のスキル",
+  "license": "MIT",
   "scripts": {
     "test": "node --test \"tests/**/*.test.mjs\"",
     "typecheck": "tsc -p tsconfig.json",
