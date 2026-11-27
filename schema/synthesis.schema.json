@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["overview", "strengths", "walls", "verification"],
+  "properties": {
+    "overview": { "type": "string", "minLength": 1 },
+    "strengths": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "walls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "description", "solutions", "barrierIds"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^W\\d+$" },
+          "title": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "solutions": { "type": "array", "minItems": 1, "maxItems": 3, "items": { "type": "string", "minLength": 1 } },
+          "barrierIds": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "verification": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+  }
+}

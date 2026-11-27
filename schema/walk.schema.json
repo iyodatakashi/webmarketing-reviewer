@@ -1,0 +1,122 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["visitorId", "sessions", "barriers", "strengths", "notes"],
+  "properties": {
+    "visitorId": { "type": "string", "pattern": "^v\\d+$" },
+    "sessions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["session", "entryUrl", "arrival", "steps", "answers", "takeaway", "outcome"],
+        "properties": {
+          "session": { "type": "integer", "minimum": 1 },
+          "entryUrl": { "type": "string", "pattern": "^https?://" },
+          "arrival": { "type": "string", "minLength": 1 },
+          "steps": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/step" } },
+          "answers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["question", "answered", "pageId", "note"],
+              "properties": {
+                "question": { "type": "string", "minLength": 1 },
+                "answered": { "enum": ["yes", "partly", "no"] },
+                "pageId": { "type": ["string", "null"] },
+                "note": { "type": "string" }
+              }
+            }
+          },
+          "takeaway": { "type": ["string", "null"] },
+          "outcome": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["result", "summary"],
+            "properties": {
+              "result": { "enum": ["reached-action", "micro-converted", "returning-later", "left"] },
+              "summary": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "barriers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "session", "step", "pageId", "factor", "effect", "observation", "why", "recommendation"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^v\\d+-b\\d+$" },
+          "session": { "type": "integer", "minimum": 1 },
+          "step": { "type": "integer", "minimum": 1 },
+          "pageId": { "type": "string", "minLength": 1 },
+          "factor": { "$ref": "#/$defs/factor" },
+          "effect": { "enum": ["drop-off", "slow-down"] },
+          "observation": { "type": "string", "minLength": 1 },
+          "why": { "type": "string", "minLength": 1 },
+          "screenshot": { "type": "string", "pattern": "^screens/" },
+          "recommendation": { "type": "string", "minLength": 1 },
+          "toVerify": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pageId", "summary"],
+        "properties": {
+          "pageId": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "notes": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+  },
+  "$defs": {
+    "factor": {
+      "enum": ["relevance", "clarity", "value", "anxiety", "effort", "prompt", "missing-answer", "no-takeaway", "return-path"]
+    },
+    "check": { "enum": ["ok", "weak", "fail", "n/a"] },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["n", "pageId", "seen", "checks", "thought", "action"],
+      "properties": {
+        "n": { "type": "integer", "minimum": 1 },
+        "pageId": { "type": "string", "minLength": 1 },
+        "seen": { "type": "string", "minLength": 1 },
+        "checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["relevance", "clarity", "value", "anxiety", "effort", "prompt"],
+          "properties": {
+            "relevance": { "$ref": "#/$defs/check" },
+            "clarity": { "$ref": "#/$defs/check" },
+            "value": { "$ref": "#/$defs/check" },
+            "anxiety": { "$ref": "#/$defs/check" },
+            "effort": { "$ref": "#/$defs/check" },
+            "prompt": { "$ref": "#/$defs/check" }
+          }
+        },
+        "thought": { "type": "string", "minLength": 1 },
+        "action": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "reason"],
+          "properties": {
+            "type": { "enum": ["follow", "micro-conversion", "primary-action", "end-visit", "leave"] },
+            "target": { "type": "string" },
+            "url": { "type": "string", "pattern": "^https?://" },
+            "reason": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  }
+}

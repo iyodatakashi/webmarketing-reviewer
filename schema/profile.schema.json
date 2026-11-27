@@ -1,0 +1,216 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "siteSummary",
+    "brandNames",
+    "siteTypes",
+    "offerings",
+    "audiences",
+    "conversionGoals",
+    "alternatives",
+    "unknowns"
+  ],
+  "properties": {
+    "siteSummary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "brandNames": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "siteTypes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "corporate",
+          "service",
+          "ecommerce",
+          "landing-page",
+          "recruitment",
+          "media",
+          "local-business"
+        ]
+      }
+    },
+    "offerings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "description",
+          "evidence"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "$ref": "#/$defs/evidenceList"
+          }
+        }
+      }
+    },
+    "audiences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "priority",
+          "segment",
+          "situation",
+          "source",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^a\\d+$"
+          },
+          "priority": {
+            "enum": [
+              "primary",
+              "secondary"
+            ]
+          },
+          "segment": {
+            "type": "string",
+            "minLength": 1
+          },
+          "situation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          },
+          "evidence": {
+            "$ref": "#/$defs/evidenceList"
+          }
+        }
+      }
+    },
+    "conversionGoals": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "label",
+          "entry",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^g\\d+$"
+          },
+          "kind": {
+            "enum": [
+              "primary",
+              "secondary",
+              "micro"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entry": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/$defs/evidence"
+              }
+            ]
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "description",
+          "source"
+        ],
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          }
+        }
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "enum": [
+        "site",
+        "brief",
+        "inferred"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pageId",
+        "quote"
+      ],
+      "properties": {
+        "pageId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "evidenceList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    }
+  }
+}

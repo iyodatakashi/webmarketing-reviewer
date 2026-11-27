@@ -1,0 +1,71 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["performed", "platforms", "answers", "barriers", "strengths", "visitorEntries", "notes"],
+  "properties": {
+    "performed": { "type": "boolean" },
+    "skipReason": { "type": "string", "minLength": 1 },
+    "platforms": { "type": "array", "items": { "enum": ["chat_gpt", "gemini"] } },
+    "answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "visitorId", "prompt", "platform", "repeat", "file"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^a\\d+$" },
+          "visitorId": { "type": "string", "minLength": 1 },
+          "prompt": { "type": "integer", "minimum": 0 },
+          "platform": { "enum": ["chat_gpt", "gemini"] },
+          "repeat": { "type": "integer", "minimum": 1 },
+          "file": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "barriers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "answerIds", "factor", "effect", "observation", "why", "recommendation"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^a-b\\d+$" },
+          "answerIds": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+          "factor": { "enum": ["ai-inaccurate", "ai-weaker-promise", "ai-missing-answer"] },
+          "effect": { "enum": ["drop-off", "slow-down"] },
+          "observation": { "type": "string", "minLength": 1 },
+          "why": { "type": "string", "minLength": 1 },
+          "recommendation": { "type": "string", "minLength": 1 },
+          "toVerify": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["answerIds", "summary"],
+        "properties": {
+          "answerIds": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+          "summary": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "visitorEntries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["visitorId", "answerId", "url", "promise"],
+        "properties": {
+          "visitorId": { "type": "string", "minLength": 1 },
+          "answerId": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "minLength": 1 },
+          "promise": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "notes": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+  }
+}

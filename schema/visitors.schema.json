@@ -1,0 +1,241 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "agreement",
+    "visitors"
+  ],
+  "properties": {
+    "agreement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "note",
+        "searchStage",
+        "aiStage"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "agreed",
+            "skipped"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "searchStage": {
+          "type": "boolean"
+        },
+        "aiStage": {
+          "type": "boolean"
+        }
+      }
+    },
+    "visitors": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "audienceId",
+          "goalId",
+          "intent",
+          "awareness",
+          "device",
+          "persona",
+          "forces",
+          "searchQueries",
+          "aiPrompts",
+          "channel",
+          "entry",
+          "provisionalEntry",
+          "questions",
+          "successCondition"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^v\\d+$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "audienceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "goalId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "intent": {
+            "enum": [
+              "same-day",
+              "deliberating"
+            ]
+          },
+          "awareness": {
+            "enum": [
+              "problem-aware",
+              "solution-aware",
+              "product-aware",
+              "most-aware"
+            ]
+          },
+          "device": {
+            "enum": [
+              "desktop",
+              "mobile"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "minLength": 1
+          },
+          "forces": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "push",
+              "pull",
+              "anxiety",
+              "habit"
+            ],
+            "properties": {
+              "push": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pull": {
+                "type": "string",
+                "minLength": 1
+              },
+              "anxiety": {
+                "type": "string",
+                "minLength": 1
+              },
+              "habit": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "entry": {
+            "$ref": "#/$defs/entry"
+          },
+          "provisionalEntry": {
+            "$ref": "#/$defs/entry"
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "successCondition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "searchQueries": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "aiPrompts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "text",
+                "named"
+              ],
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "named": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "channel": {
+            "enum": [
+              "search",
+              "ai"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "arrival",
+        "keyword",
+        "result",
+        "promise",
+        "source",
+        "approximate"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "arrival": {
+          "type": "string",
+          "minLength": 1
+        },
+        "keyword": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "result": {
+          "enum": [
+            "organic",
+            "paid",
+            "ai",
+            "none"
+          ]
+        },
+        "promise": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "enum": [
+            "serp",
+            "data",
+            "ai",
+            "inferred"
+          ]
+        },
+        "approximate": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

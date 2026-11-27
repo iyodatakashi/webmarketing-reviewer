@@ -1,0 +1,309 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "performed",
+    "dataSources",
+    "keywords",
+    "barriers",
+    "strengths",
+    "visitorEntries",
+    "notes"
+  ],
+  "properties": {
+    "performed": {
+      "type": "boolean"
+    },
+    "skipReason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataSources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "keyword",
+          "audienceId",
+          "awareness",
+          "intentType",
+          "userIntent",
+          "volume",
+          "source",
+          "expectation",
+          "serpReading",
+          "serpFile",
+          "site",
+          "competitors"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^k\\d+$"
+          },
+          "keyword": {
+            "type": "string",
+            "minLength": 1
+          },
+          "audienceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "awareness": {
+            "enum": [
+              "problem-aware",
+              "solution-aware",
+              "product-aware",
+              "most-aware"
+            ]
+          },
+          "intentType": {
+            "enum": [
+              "navigational",
+              "informational",
+              "transactional"
+            ]
+          },
+          "userIntent": {
+            "enum": [
+              "know",
+              "do",
+              "website",
+              "visit-in-person"
+            ]
+          },
+          "volume": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "source": {
+            "enum": [
+              "data",
+              "api",
+              "hypothesis"
+            ]
+          },
+          "expectation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "serpReading": {
+            "type": "string",
+            "minLength": 1
+          },
+          "serpFile": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "site": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "organic",
+              "paid"
+            ],
+            "properties": {
+              "organic": {
+                "$ref": "#/$defs/listing"
+              },
+              "paid": {
+                "$ref": "#/$defs/listing"
+              }
+            }
+          },
+          "competitors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "domain",
+                "kind",
+                "promise"
+              ],
+              "properties": {
+                "domain": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "enum": [
+                    "organic",
+                    "paid"
+                  ]
+                },
+                "promise": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "barriers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "keywordId",
+          "factor",
+          "effect",
+          "observation",
+          "why",
+          "recommendation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^s-b\\d+$"
+          },
+          "keywordId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "factor": {
+            "enum": [
+              "not-found",
+              "snippet-mismatch",
+              "ad-mismatch",
+              "weaker-promise"
+            ]
+          },
+          "effect": {
+            "enum": [
+              "drop-off",
+              "slow-down"
+            ]
+          },
+          "observation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "toVerify": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "keywordId",
+          "summary"
+        ],
+        "properties": {
+          "keywordId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "visitorEntries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "visitorId",
+          "keywordId",
+          "result"
+        ],
+        "properties": {
+          "visitorId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "keywordId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "result": {
+            "enum": [
+              "organic",
+              "paid",
+              "none"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "listing": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "rank",
+        "url",
+        "title",
+        "description",
+        "approximate"
+      ],
+      "properties": {
+        "rank": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "approximate": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
